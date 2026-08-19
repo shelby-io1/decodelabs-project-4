@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DecodeLabs | Project 4 — Full Stack Integration System</title>
+  <meta name="description" content="DecodeLabs Project 4 Full-Stack Integration App featuring RESTful APIs, SQLite Database Engine, JWT Security, async/await native fetch, defensive try/catch error boundaries, and XSS-safe dynamic DOM rendering.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Sticky Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo-group">
+        <span class="logo-badge">PROJECT 4</span>
+        <span class="logo-title">DecodeLabs Integration Hub</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <div class="system-status" id="auth-status-container">
+          <span class="status-dot" id="auth-dot" style="background-color: var(--accent-gold); box-shadow: 0 0 10px var(--accent-gold);"></span>
+          <span id="auth-status-text">Guest Mode (Read Only)</span>
+        </div>
+        <button class="btn" id="btn-auth-toggle">🔑 Admin Login</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <h1>Full Stack Intern Management System</h1>
+      <p>Bridging Sensory UI Interfaces to Cognitive SQLite Database Vaults via Stateless REST APIs, JWT Security & Defensive Async Logic.</p>
+    </section>
+
+    <!-- Metrics Cards Grid -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Total Registered Interns</div>
+        <div class="metric-value" id="metric-total-interns">--</div>
+        <div class="metric-sub">SQLite Database Count</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Active Deployments</div>
+        <div class="metric-value" id="metric-active-interns">--</div>
+        <div class="metric-sub">On-duty Engineering & Design</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Departments</div>
+        <div class="metric-value" id="metric-departments">--</div>
+        <div class="metric-sub">Active Functional Groups</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">API Latency</div>
+        <div class="metric-value" id="metric-latency">-- ms</div>
+        <div class="metric-sub">HTTP Request-Reply Loop</div>
+      </div>
+    </section>
+
+    <!-- Interactive Diagnostics & Error Testing Panel -->
+    <section class="diagnostic-panel">
+      <div class="panel-header">
+        🛡️ Architectural Diagnostics & Database Control Panel
+      </div>
+      <div class="diagnostic-buttons">
+        <button class="btn btn-test" id="btn-test-promise-all">⚡ Trigger Parallel Fetch (Promise.all)</button>
+        <button class="btn btn-test" id="btn-test-400">⚠️ Simulate 400 Bad Request</button>
+        <button class="btn btn-test" id="btn-test-401">🔒 Simulate 401 Unauthorized</button>
+        <button class="btn btn-test" id="btn-test-404">🚫 Simulate 404 Not Found</button>
+        <button class="btn btn-test" id="btn-test-500">💥 Simulate 500 Server Error</button>
+        <button class="btn btn-test" id="btn-test-latency">⏳ Simulate Latency (3s)</button>
+        <button class="btn btn-test" id="btn-clear-db" style="border-color: rgba(244, 63, 94, 0.4); color: var(--accent-rose);">🧹 Clear DB Data</button>
+        <button class="btn btn-test" id="btn-reset-db" style="border-color: rgba(16, 185, 129, 0.4); color: var(--accent-emerald);">🔄 Reset DB to Default</button>
+      </div>
+    </section>
+
+    <!-- Control Toolbar -->
+    <section class="toolbar">
+      <div class="search-filter-group">
+        <input type="text" id="search-input" class="input-box" placeholder="Search by name, role, or ID (INT-1001)...">
+        <select id="department-select" class="select-box">
+          <option value="All">All Departments</option>
+          <option value="Engineering">Engineering</option>
+          <option value="Design">Design</option>
+          <option value="Analytics">Analytics</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="btn-open-add-modal">
+        <span>+ Register New Intern</span>
+      </button>
+    </section>
+
+    <!-- Intern Cards Dynamic Grid -->
+    <section class="cards-grid" id="interns-grid">
+      <div class="empty-state">
+        <div class="spinner"></div>
+        <p style="margin-top: 1rem;">Connecting to Cognitive Vault (SQLite Backend)...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-box">
+      <h2 class="modal-title">🔑 Admin Login (JWT Security)</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Authenticate to obtain a signed JWT Bearer token for writing/updating intern records or clearing DB data.
+      </p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">Admin Email</label>
+          <input type="email" id="login-email" class="input-box" value="admin@decodelabs.tech" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" class="input-box" value="password123" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btn-close-login-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-login">Login & Generate Token</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal-overlay" id="intern-modal">
+    <div class="modal-box">
+      <h2 class="modal-title" id="modal-heading">Register New Intern</h2>
+      <form id="intern-form">
+        <input type="hidden" id="intern-edit-id">
+        <div class="form-group">
+          <label for="form-name">Full Name</label>
+          <input type="text" id="form-name" class="input-box" placeholder="e.g. Rahul Sharma" required>
+        </div>
+        <div class="form-group">
+          <label for="form-email">Email Address</label>
+          <input type="email" id="form-email" class="input-box" placeholder="e.g. rahul@decodelabs.tech" required>
+        </div>
+        <div class="form-group">
+          <label for="form-role">Target Role</label>
+          <input type="text" id="form-role" class="input-box" placeholder="e.g. Full Stack Developer" required>
+        </div>
+        <div class="form-group">
+          <label for="form-dept">Department</label>
+          <select id="form-dept" class="select-box" required>
+            <option value="Engineering">Engineering</option>
+            <option value="Design">Design</option>
+            <option value="Analytics">Analytics</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="form-status">Status</label>
+          <select id="form-status" class="select-box" required>
+            <option value="Active">Active</option>
+            <option value="On Leave">On Leave</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btn-close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-form">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "INT-1001",
+    "name": "Aarav Sharma",
+    "email": "aarav.sharma@decodelabs.tech",
+    "role": "Frontend Engineer",
+    "department": "Engineering",
+    "status": "Active",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Aarav",
+    "joinDate": "2026-06-01"
+  },
+  {
+    "id": "INT-1002",
+    "name": "Priya Patel",
+    "email": "priya.patel@decodelabs.tech",
+    "role": "Backend Specialist",
+    "department": "Engineering",
+    "status": "Active",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Priya",
+    "joinDate": "2026-06-01"
+  },
+  {
+    "id": "INT-1003",
+    "name": "Rohan Gupta",
+    "email": "rohan.gupta@decodelabs.tech",
+    "role": "UI/UX Designer",
+    "department": "Design",
+    "status": "Active",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Rohan",
+    "joinDate": "2026-06-15"
+  },
+  {
+    "id": "INT-1004",
+    "name": "Ananya Verma",
+    "email": "ananya.verma@decodelabs.tech",
+    "role": "Data Analyst",
+    "department": "Analytics",
+    "status": "On Leave",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Ananya",
+    "joinDate": "2026-07-01"
+  },
+  {
+    "id": "INT-1005",
+    "name": "Vikram Singh",
+    "email": "vikram.singh@decodelabs.tech",
+    "role": "DevOps Intern",
+    "department": "Engineering",
+    "status": "Active",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Vikram",
+    "joinDate": "2026-07-10"
+  }
+]
